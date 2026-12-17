@@ -17,7 +17,18 @@
 local M = {}
 
 -- Modules under lua/themes/ that plugins/ui/colorscheme.lua imports specs from.
-M.modules = { "koda", "material", "evergarden", "kanso", "rose_pine", "kanagawa", "jellybeans", "black_metal" }
+M.modules = {
+	"koda",
+	"material",
+	"evergarden",
+	"kanso",
+	"rose_pine",
+	"kanagawa",
+	"jellybeans",
+	"aquarium",
+	"sora",
+	"black_metal",
+}
 
 local function palette_module(name)
 	return require("themes." .. name)
@@ -153,6 +164,41 @@ M.themes = {
 		plugin = "jellybeans.nvim",
 		colorscheme = "jellybeans",
 		module = "jellybeans",
+		background = "dark",
+	},
+	{
+		key = "aquarium-dark",
+		label = "Aquarium Dark",
+		plugin = "aquarium-vim",
+		colorscheme = "aquarium-dark", -- wrapper in colors/, sets g:aquarium_style
+		module = "aquarium",
+		variant = "dark",
+		background = "dark",
+	},
+	{
+		key = "aquarium-mish",
+		label = "Aquarium Mish",
+		plugin = "aquarium-vim",
+		colorscheme = "aquarium-mish", -- wrapper in colors/, sets g:aquarium_style
+		module = "aquarium",
+		variant = "mish",
+		background = "dark",
+	},
+	{
+		key = "aquarium-light",
+		label = "Aquarium Light",
+		plugin = "aquarium-vim",
+		colorscheme = "aquarium-light", -- wrapper in colors/, sets g:aquarium_style
+		module = "aquarium",
+		variant = "light",
+		background = "light",
+	},
+	{
+		key = "sora",
+		label = "Sora",
+		plugin = "sora",
+		colorscheme = "sora",
+		module = "sora",
 		background = "dark",
 	},
 }
