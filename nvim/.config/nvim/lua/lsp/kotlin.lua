@@ -24,13 +24,11 @@ local function detect_jdk(root)
 	if vim.env.JAVA_HOME and vim.env.JAVA_HOME ~= "" then
 		return vim.env.JAVA_HOME
 	end
-	for _, manager in ipairs({ "mise", "asdf" }) do
-		if vim.fn.executable(manager) == 1 then
-			local out = vim.system({ manager, "where", "java" }, { cwd = root, text = true }):wait(5000)
-			local home = vim.trim(out.stdout or "")
-			if out.code == 0 and vim.uv.fs_stat(home .. "/bin/java") then
-				return home
-			end
+	if vim.fn.executable("mise") == 1 then
+		local out = vim.system({ "mise", "where", "java" }, { cwd = root, text = true }):wait(5000)
+		local home = vim.trim(out.stdout or "")
+		if out.code == 0 and vim.uv.fs_stat(home .. "/bin/java") then
+			return home
 		end
 	end
 end

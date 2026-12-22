@@ -23,7 +23,7 @@ git/.gitconfig            -> ~/.gitconfig
 | `nvim`     | `~/.config/nvim`       | Plugins pinned via `lazy-lock.json` |
 | `tmux`     | `~/.tmux.conf`, `~/.config/tmux` | Active tmux config and status bar script |
 | `yazi`     | `~/.config/yazi`       | File manager |
-| `asdf`     | `~/.tool-versions`     | Runtime versions |
+| `mise`     | `~/.config/mise/config.toml` | Runtime versions |
 | `ssh`      | `~/.ssh/config`        | Host aliases only — **keys are not in this repo** |
 | `gh`       | `~/.config/gh/config.yml` | gh CLI prefs (auth `hosts.yml` is gitignored) |
 | `omniwm`   | `~/.config/omniwm/settings.toml` | OmniWM tiling WM (macOS 26+); i3-style Option+hjkl keys, Dwindle layout. Strict schema — edit values in place |
@@ -37,7 +37,7 @@ xcode-select --install
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # 2. Core tools
-brew install stow git neovim kitty starship zoxide eza tmux yazi gh asdf \
+brew install stow git neovim kitty starship zoxide eza tmux yazi gh mise \
              zsh-autosuggestions zsh-syntax-highlighting
 
 # 3. Clone
@@ -45,11 +45,10 @@ git clone https://github.com/Renatinjr/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
 # 4. Stow the packages you want (NOT .tmux)
-stow zsh git kitty starship nvim tmux yazi asdf ssh gh omniwm
+stow zsh git kitty starship nvim tmux yazi mise ssh gh omniwm
 
-# 5. Runtimes via asdf (versions come from ~/.tool-versions)
-for p in nodejs rust golang python java; do asdf plugin add $p; done
-asdf install        # reads ~/.tool-versions
+# 5. Runtimes via mise
+mise install        # reads ~/.config/mise/config.toml
 
 # 6. tmux plugins (tpm) — see note below
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
@@ -80,8 +79,8 @@ The script is safe to re-run. It:
    conflict are moved to `~/.dotfiles-backup/<timestamp>/`.
 3. Clones the zsh plugins into `~/.zsh` and tpm into `~/.tmux/plugins/tpm`.
 4. Sets zsh as the login shell (`chsh` asks for your password).
-5. Installs the runtimes from `~/.tool-versions` with asdf. This step runs last
-   and takes the longest, because Python compiles from source.
+5. Installs the runtimes from `~/.config/mise/config.toml` with mise. This
+   step runs last.
 
 Then log out and back in, and finish by hand:
 

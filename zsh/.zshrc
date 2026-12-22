@@ -27,7 +27,6 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 # --- Vars ---
 export EDITOR="nvim"
-export RUST_WITHOUT=rust-docs
 # GH_TOKEN intentionally NOT set here — run `gh auth login` instead (token stored in gh's keyring).
 
 # --- Starship prompt ---
@@ -46,11 +45,11 @@ else
   [ -f ~/.zsh/zsh-autocomplete/zsh-autocomplete.plugin.zsh ] && source ~/.zsh/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 fi
 
-# --- asdf (version manager) ---
-export ASDF_DATA_DIR="${ASDF_DATA_DIR:-$HOME/.asdf}"
-export PATH="$ASDF_DATA_DIR/shims:$PATH"
-fpath=("$ASDF_DATA_DIR/completions" $fpath)
+# --- Completions ---
 autoload -Uz compinit && compinit
+
+# --- mise (version manager) ---
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 
 # --- Android SDK (path differs per OS) ---
 if [ "$IS_MAC" = 1 ]; then

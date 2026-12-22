@@ -13,16 +13,16 @@ local map = vim.keymap.set
 
 -- kotlin-lsp runs on its own bundled JBR; this JDK is what your *code* is
 -- analyzed against (JDK APIs, platform types). v2 does no auto-detection, and
--- asdf's shim hides the real JAVA_HOME behind a wrapper script, so ask asdf
--- directly. Runs once, when the first .kt buffer opens.
+-- JAVA_HOME is unset when Neovim starts outside a mise-activated shell, so ask
+-- mise directly. Runs once, when the first .kt buffer opens.
 local function detect_jdk()
 	local java_home = os.getenv("JAVA_HOME")
 	if java_home and java_home ~= "" then
 		return java_home
 	end
 
-	if vim.fn.executable("asdf") == 1 then
-		local out = vim.trim(vim.fn.system({ "asdf", "where", "java" }))
+	if vim.fn.executable("mise") == 1 then
+		local out = vim.trim(vim.fn.system({ "mise", "where", "java" }))
 		if vim.v.shell_error == 0 and vim.uv.fs_stat(out .. "/bin/java") then
 			return out
 		end
