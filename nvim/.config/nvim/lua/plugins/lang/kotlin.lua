@@ -47,7 +47,7 @@ local opts = {
 
 	-- Extra JVM args for the server process, passed via $IJ_JAVA_OPTIONS.
 	jvm_args = {
-		"-Xmx4g", -- IntelliJ's indexer is memory-hungry on large Gradle projects
+		"-Xmx1536m", -- IntelliJ's indexer is memory-hungry on large Gradle projects
 	},
 
 	-- "gradle" | "maven" | nil (let the server decide). Everything JVM here is
