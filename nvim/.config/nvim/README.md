@@ -27,14 +27,15 @@ lua/themes/                  one file per colorscheme family (palette + plugin s
 
 lua/lsp/                     plain LSP modules (not plugin specs)
   servers/<name>.lua         vim.lsp.config() table for one server
-  eslint.lua, ts_shared.lua  eslint setup, shared TypeScript handlers
+  eslint.lua, kotlin.lua     servers that need more than a settings table
+  ts_shared.lua              shared TypeScript handlers
 
 lua/plugins/                 every file is a lazy.nvim spec (or a list of specs)
   ui/        colorscheme loader, bufferline, alpha, icons, incline, noice, statusline, diagnostics
   editor/    autopairs, comment, which-key, indent guides, rainbow delimiters, fzf, nvim-tree, gitsigns, grug-far
   coding/    blink.cmp, conform, treesitter
   lsp/       mason, nvim-lspconfig
-  lang/      rustaceanvim, crates, kotlin, android, tsc (TypeScript 7), vtsls
+  lang/      rustaceanvim, crates, android, tsc (TypeScript 7), vtsls
              (PHP needs no plugin — see Language servers below)
   tools/     tmux navigator, claudecode, kulala (REST), dap, image, agrolens
 
@@ -82,7 +83,7 @@ Leader is `<Space>`. Where a map is defined:
 
 - global editor maps → `config/keymaps.lua`
 - plugin maps → the plugin's `keys = {}` table (keeps lazy-loading triggers)
-- buffer-local language maps → the server's `on_attach` (`plugins/lang/*`, `lua/lsp/eslint.lua`)
+- buffer-local language maps → the server's `on_attach` (`plugins/lang/*`, `lua/lsp/{eslint,kotlin}.lua`)
 - which-key only supplies group labels (`plugins/editor/which-key.lua`)
 
 Prefixes: `<leader>f` find (fzf), `<leader>g` git, `<leader>l` LSP, `<leader>w`
